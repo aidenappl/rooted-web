@@ -29,6 +29,7 @@ const useGeolocate = (
 
   useEffect(() => {
     if (!navigator.geolocation) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot fallback when geolocation is unavailable
       setViewState({ ...defaultLocation, bearing: 0, pitch: 0, padding: {} });
       return;
     }
